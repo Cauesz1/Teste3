@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AW10 Multimarcas | Premium Experience</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #b89548; --bg: #ffffff; --text: #1a1a1a; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        header {
+            padding: 15px 5%; background: #fff; position: fixed; width: 100%; top: 0; z-index: 1000;
+            display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f0f0f0; height: 100px;
+        }
+        .main-logo { height: 70px; width: auto; cursor: pointer; object-fit: contain; }
+        .menu-toggle { cursor: pointer; background: none; border: none; font-size: 1.8rem; }
+
+        #sidebar { 
+            position: fixed; left: -300px; top: 0; width: 300px; height: 100%; 
+            background: #fff; z-index: 1001; transition: 0.4s; padding: 120px 30px;
+            border-right: 1px solid var(--gold); box-shadow: 5px 0 15px rgba(0,0,0,0.05);
+        }
+        #sidebar.open { left: 0; }
+        #sidebar a { display: block; color: var(--text); text-decoration: none; font-size: 0.8rem; margin-bottom: 25px; letter-spacing: 2px; text-transform: uppercase; border-bottom: 1px solid #f9f9f9; padding-bottom: 8px; cursor: pointer; }
+
+        section { display: none; padding-top: 110px; min-height: 80vh; }
+        section.active { display: block; }
+
+        .carousel-container { position: relative; height: 30vh; width: 100%; overflow: hidden; margin-top: 100px; background: #000; }
+        .carousel-slide { position: absolute; width: 100%; height: 100%; opacity: 0; transition: 1s; display: flex; align-items: center; justify-content: center; background-size: cover; background-position: center; }
+        .carousel-slide.active { opacity: 1; }
+        .carousel-content h1 { font-size: 1.8rem; letter-spacing: 8px; color: #fff; text-transform: uppercase; text-shadow: 0 2px 10px rgba(0,0,0,0.5); text-align: center; }
+
+        .filter-bar { padding: 20px 5%; text-align: center; background: #fafafa; border-bottom: 1px solid #eee; }
+        .filter-btn { background: none; border: 1px solid #ddd; padding: 6px 15px; margin: 3px; cursor: pointer; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; }
+        .filter-btn.active { border-color: var(--gold); color: var(--gold); }
+
+        .grid-cars { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; padding: 40px 5%; }
+        .car-card { border: 1px solid #eee; cursor: pointer; transition: 0.3s; background: #fff; text-align: center; }
+        .car-card:hover { border-color: var(--gold); transform: translateY(-5px); }
+        .car-img { height: 190px; background-size: cover; background-position: center; }
+        .car-info { padding: 15px; }
+        .price { color: var(--gold); font-weight: 600; display: block; margin-top: 10px; }
+
+        .btn-gold { background: var(--gold); color: #fff; border: none; padding: 15px; width: 100%; cursor: pointer; text-transform: uppercase; font-weight: 600; letter-spacing: 2px; }
+
+        footer { background: #1a1a1a; color: #fff; padding: 50px 5% 30px; margin-top: 50px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+        .social-icons { display: flex; gap: 20px; margin-top: 15px; }
+        .social-icons a { font-size: 1.6rem; color: #fff; transition: 0.3s; }
+        .social-icons a:hover { color: var(--gold); transform: translateY(-3px); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <img id="site-logo" src="https://aw10multimarcas.com.br/wp-content/uploads/2023/10/logo-aw10.png" class="main-logo" onclick="showSection('hero-section')">
+        </div>
+        <div style="font-size: 0.65rem; color: var(--gold); letter-spacing: 1px; font-weight: 600;">CURITIBA • PR</div>
+    </header>
+
+    <nav id="sidebar">
+        <a onclick="showSection('hero-section')">Início</a>
+        <a onclick="showSection('home')">Estoque Completo</a>
+        <a onclick="showSection('financiamento')">Financiamento</a>
+        <a onclick="showSection('contato')">Contato</a>
+    </nav>
+
+    <section id="hero-section" class="active" style="padding-top: 0;">
+        <div class="carousel-container" id="carousel-view"></div>
+        <div class="filter-bar" id="filter-view"></div>
+        <div class="grid-cars" id="highlight-view"></div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div><h4 style="color:var(--gold); margin-bottom:15px">AW10 MULTIMARCAS</h4><p>Qualidade e transparência em Curitiba.</p></div>
+            <div>
+                <h4 style="color:var(--gold); margin-bottom:15px">SIGA-NOS</h4>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/aw10multimarcas/" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/aw10multimarcas/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+        </div>
+        <div style="text-align:center; margin-top:40px; font-size:0.7rem; color:#444; border-top:1px solid #222; padding-top:20px;">&copy; 2026 AW10 MULTIMARCAS.</div>
+    </footer>
+
+    <script>
+        const initialCars = [
+            { id: 101, brand: "Honda", name: "Honda HR-V Touring Turbo", price: "R$ 164.897", img: "https://images.noticiasautomotivas.com.br/img/f/honda-hr-v-touring-2023-1.jpg", km: "20.850", year: "2023" },
+            { id: 102, brand: "Jeep", name: "Jeep Compass Limited", price: "R$ 138.897", img: "https://production.autoforce.com/uploads/picture/image/155745125/main_comprar-compass-limited-td350-4x4-cinza-sting_8347101da3.jpg", km: "40.000", year: "2022" }
+        ];
+
+        function toggleMenu() { document.getElementById('sidebar').classList.toggle('open'); }
+        function showSection(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
+            document.getElementById('sidebar').classList.remove('open');
+        }
+
+        function loadData() {
+            const customLogo = localStorage.getItem('aw10_custom_logo');
+            if (customLogo) document.getElementById('site-logo').src = customLogo;
+
+            let savedCars = JSON.parse(localStorage.getItem('aw10_cars')) || initialCars;
+            const carousel = JSON.parse(localStorage.getItem('aw10_carousel')) || [{img:'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=1920', text: 'Qualidade AW10'}];
+
+            document.getElementById('carousel-view').innerHTML = carousel.map((s, i) => `
+                <div class="carousel-slide ${i===0?'active':''}" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('${s.img}')">
+                    <div class="carousel-content"><h1>${s.text}</h1></div>
+                </div>
+            `).join('');
+
+            renderGrid(savedCars);
+            const marcas = ['Todas', ...new Set(savedCars.map(c => c.brand))];
+            document.getElementById('filter-view').innerHTML = marcas.map(m => `
+                <button class="filter-btn" onclick="filterBy('${m}')">${m}</button>
+            `).join('');
+        }
+
+        function renderGrid(data) {
+            const html = data.map(car => `
+                <div class="car-card">
+                    <div class="car-img" style="background-image: url('${car.img}')"></div>
+                    <div class="car-info">
+                        <h3>${car.name}</h3>
+                        <p>${car.year} | ${car.km} KM</p>
+                        <span class="price">${car.price}</span>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('highlight-view').innerHTML = html;
+        }
+
+        function filterBy(brand) {
+            const cars = JSON.parse(localStorage.getItem('aw10_cars')) || initialCars;
+            renderGrid(brand === 'Todas' ? cars : cars.filter(c => c.brand === brand));
+        }
+
+        window.onload = loadData;
+    </script>
+</body>
+</html>
